@@ -9,6 +9,7 @@ from .utils import print_log, StandardScaler, vrange
 def get_dataloaders_from_index_data(
     data_dir, tod=False, dow=False, dom=False, batch_size=64, log=None
 ):
+
     data = np.load(os.path.join(data_dir, "data.npz"))["data"].astype(np.float32)
 
     features = [0]
@@ -18,7 +19,7 @@ def get_dataloaders_from_index_data(
         features.append(2)
     # if dom:
     #     features.append(3)
-    data = data[..., features]
+    data = data[:, :,features]
 
     index = np.load(os.path.join(data_dir, "index.npz"))
 

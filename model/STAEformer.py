@@ -224,9 +224,9 @@ class STAEformer(nn.Module):
         x = torch.cat(features, dim=-1)  # (batch_size, in_steps, num_nodes, model_dim)
 
         for attn in self.attn_layers_t:
-            x = attn(x, dim=1)
+            x = attn(x, dim=1) #152
         for attn in self.attn_layers_s:
-            x = attn(x, dim=2)
+            x = attn(x, dim=2) #152
         # (batch_size, in_steps, num_nodes, model_dim)
 
         if self.use_mixed_proj:
@@ -247,7 +247,7 @@ class STAEformer(nn.Module):
                 out.transpose(1, 3)
             )  # (batch_size, out_steps, num_nodes, output_dim)
 
-        return out
+        return out #btn1
 
 
 if __name__ == "__main__":

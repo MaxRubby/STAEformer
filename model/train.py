@@ -215,7 +215,7 @@ if __name__ == "__main__":
     # -------------------------- set running environment ------------------------- #
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("-d", "--dataset", type=str, default="pems08")
+    parser.add_argument("-d", "--dataset", type=str, default="pems04")
     parser.add_argument("-g", "--gpu_num", type=int, default=0)
     args = parser.parse_args()
 
